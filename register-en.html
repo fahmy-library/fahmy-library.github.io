@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Institute Library - Sign up</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="topbar"><a class="lang" href="register.html"><img src="images/globe.svg" alt="" width="16" height="16"> العربية</a></div>
+<header><nav class="nav">
+<div class="logo"><img src="images/logo.svg" alt="" width="26" height="26"> Institute Library</div>
+<ul><li><a href="index-en.html">Home</a></li><li><a href="books-en.html">Books</a></li><li><a href="login-en.html">Login</a></li><li><a href="register-en.html" class="active">Sign up</a></li></ul>
+</nav></header>
+<main class="form-box"><h2>Create a new account</h2>
+<form action="login-en.html" method="get">
+<label for="user">Username</label><input type="text" id="user" name="username" placeholder="Example: ahmed2026" required minlength="4">
+<label for="pass">Password</label><input type="password" id="pass" name="password" placeholder="At least 6 characters" required minlength="6">
+<label>Gender</label>
+<div class="radio-group"><span><input type="radio" id="m" name="gender" value="male" required><label for="m">Male</label></span><span><input type="radio" id="f" name="gender" value="female"><label for="f">Female</label></span></div>
+<label for="nat">Nationality</label>
+<select id="nat" name="nationality" required><option value="">Choose nationality</option><option>Egyptian</option><option>Saudi</option><option>Sudanese</option><option>Other</option></select>
+<button class="btn" type="submit">Create account</button>
+</form>
+<p class="note">Have an account? <a href="login-en.html">Log in</a></p></main>
+<footer>© 2026 Institute Library - HTML and CSS project</footer>
+</body>
+</html>
