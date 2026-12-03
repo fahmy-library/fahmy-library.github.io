@@ -107,6 +107,11 @@ if(f){f.addEventListener('submit',function(e){
     }});
 })}
 
+function pickDays(b,cb){var o=document.createElement('div');o.className='pkov';o.setAttribute('role','dialog');
+var opts=[[1,T('يوم واحد','1 day')],[3,T('3 أيام','3 days')],[7,T('أسبوع','1 week')]];
+o.innerHTML='<div class="pkbox"><h3>'+T('اختار مدة الاستعارة','Choose the loan period')+'</h3><p>'+esc(b.t[L])+'</p>'+opts.map(function(x){return '<button type="button" class="pkbtn" data-pk="'+x[0]+'">'+x[1]+'</button>'}).join('')+'<button type="button" class="pkcancel" data-pk="0">'+T('إلغاء','Cancel')+'</button></div>';
+o.addEventListener('click',function(e){var v=e.target.getAttribute&&e.target.getAttribute('data-pk');if(v===null&&e.target!==o)return;e.stopPropagation();document.body.removeChild(o);if(v&&+v)cb(+v)});
+document.body.appendChild(o)}
 // borrow page
 if(pg==='borrow'){
   var msgEl=document.getElementById('msg'),q=document.getElementById('q');
@@ -127,8 +132,8 @@ if(pg==='borrow'){
     if(!b){say(T('اكتب اسم كتاب من الموجودين أو اختار من القايمة.','Type a book name from the list or pick one below.'),0);return}
     if(!available(b)){say(T('الكتاب ده مستعار دلوقتي.','That book is currently borrowed.'),0);return}
     if(mine().length>=MAX){say(T('وصلت للحد الأقصى: 3 كتب. ارجع كتاب الأول.','You reached the limit of 3 books. Return one first.'),0);return}
-    var l=loans(),u=me();l[u]=l[u]||[];var now=Date.now();var d=getDays();l[u].push({id:b.id,at:now,d:d,due:now+d*864e5});set('lib_loans',l);
-    say(T('تمت استعارة "','Borrowed "')+b.t[L]+T('" لمدة ','" for ')+dlabel(d)+T('. التسليم: ','. Due: ')+fmt(now+d*864e5)+T(' (هتلاقيه في كتبي)',' (see it in My books)'),1);q.value='';render();
+    pickDays(b,function(d){var l=loans(),u=me();l[u]=l[u]||[];var now=Date.now();l[u].push({id:b.id,at:now,d:d,due:now+d*864e5});set('lib_loans',l);
+    say(T('تمت استعارة "','Borrowed "')+b.t[L]+T('" لمدة ','" for ')+dlabel(d)+T('. التسليم: ','. Due: ')+fmt(now+d*864e5)+T(' (هتلاقيه في كتبي)',' (see it in My books)'),1);q.value='';render()});
   }
   document.getElementById('bf').addEventListener('submit',function(e){e.preventDefault();
     var v=q.value.trim().toLowerCase();var b=BOOKS.filter(function(x){return x.t[L].toLowerCase()===v||x.t[1-L].toLowerCase()===v})[0]||BOOKS.filter(function(x){return v&&x.t[L].toLowerCase().indexOf(v)>-1})[0];
@@ -161,8 +166,8 @@ if(pg==='search'){
     function say2(x,ok){sbm.className='msg '+(ok?'ok':'err');sbm.textContent=x}
     if(!available(b)){say2(T('الكتاب ده مستعار دلوقتي.','That book is currently borrowed.'),0);draw();return}
     if(l[u].length>=MAX){say2(T('وصلت للحد الأقصى: 3 كتب. ارجع كتاب الأول من صفحة الاستعارة.','You reached the limit of 3 books. Return one first on the Borrow page.'),0);return}
-    var now=Date.now(),d=getDays();l[u].push({id:b.id,at:now,d:d,due:now+d*864e5});set('lib_loans',l);
-    say2(T('تمت استعارة "','Borrowed "')+b.t[L]+T('" لمدة ','" for ')+dlabel(d)+T('. التسليم: ','. Due: ')+fmt(now+d*864e5)+T(' (هتلاقيه في كتبي)',' (see it in My books)'),1);draw()});
+    pickDays(b,function(d){var now=Date.now();l[u].push({id:b.id,at:now,d:d,due:now+d*864e5});set('lib_loans',l);
+    say2(T('تمت استعارة "','Borrowed "')+b.t[L]+T('" لمدة ','" for ')+dlabel(d)+T('. التسليم: ','. Due: ')+fmt(now+d*864e5)+T(' (هتلاقيه في كتبي)',' (see it in My books)'),1);draw()})});
   sq.addEventListener('input',draw);sm.addEventListener('change',draw);draw();
 }
 
