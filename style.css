@@ -130,3 +130,10 @@ select#dur,select#sdur{font-family:inherit;font-size:16px;padding:11px 14px;bord
 .rem{background:#e8f7ee;color:#166534}
 .rem.exp{background:#fdecec;color:#991b1b}
 .rem.warn{background:#fff3cf;color:#8a5a00}
+
+.pkov{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px}
+.pkbox{background:#fff;border-radius:16px;padding:22px;width:100%;max-width:340px;text-align:center;font-family:inherit}
+.pkbox h3{margin:0 0 6px;color:var(--navy)}.pkbox p{margin:0 0 14px;color:#555;font-size:14px}
+.pkbtn{display:block;width:100%;margin:8px 0;padding:13px;border:none;border-radius:999px;background:var(--gold);color:var(--navy);font-weight:800;font-size:16px;font-family:inherit;cursor:pointer}
+.pkcancel{display:block;width:100%;margin-top:10px;padding:10px;background:none;border:none;color:#555;font-family:inherit;font-size:14px;cursor:pointer}
+#dur,#sdur,label[for=dur],label[for=sdur],.durrow{display:none!important}
